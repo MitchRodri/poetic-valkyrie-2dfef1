@@ -17,18 +17,41 @@ const PRODUCTS = {
   },
 };
 
+const MAX_QTY = 10; // per item and size
+const MAX_LINES = 15; // different item and size combinations per order
+
+// Checks a cart sent by the browser and returns clean lines, or null if anything is wrong.
+function cleanCart(cart) {
+  if (!Array.isArray(cart) || cart.length === 0 || cart.length > MAX_LINES) return null;
+  const merged = new Map();
+  for (const line of cart) {
+    const product = Object.hasOwn(PRODUCTS, line?.item) ? PRODUCTS[line.item] : null;
+    if (!product || !product.sizes.includes(line.size)) return null;
+    if (!Number.isInteger(line.qty) || line.qty < 1 || line.qty > MAX_QTY) return null;
+    const key = `${line.item}|${line.size}`;
+    const qty = (merged.get(key)?.qty || 0) + line.qty;
+    if (qty > MAX_QTY) return null;
+    merged.set(key, { item: line.item, size: line.size, qty });
+  }
+  return [...merged.values()];
+}
+
 async function createCheckoutSession(req, env) {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
 
   const body = await req.json().catch(() => null);
-  const id = body?.item;
-  const product = Object.hasOwn(PRODUCTS, id) ? PRODUCTS[id] : null;
-  if (!product || !product.sizes.includes(body.size)) {
-    return Response.json({ error: "Unknown item or size." }, { status: 400 });
-  }
+  const cart = cleanCart(body?.cart);
+  if (!cart) return Response.json({ error: "Your cart is empty or has an unknown item." }, { status: 400 });
 
+  // Stripe wants one line per Price, so add up quantities across sizes.
+  const totals = new Map();
+  for (const line of cart) totals.set(line.item, (totals.get(line.item) || 0) + line.qty);
+  const lineItems = [...totals].map(([item, quantity]) => ({ price: PRODUCTS[item].price, quantity }));
+
+  // Readable summary so the sizes show up on the order in the Stripe Dashboard.
+  const summary = cart.map((l) => `${PRODUCTS[l.item].name} (${l.size}) x${l.qty}`).join("; ");
   const domain = env.DOMAIN || new URL(req.url).origin;
-  const details = { item: id, size: body.size };
+  const details = { cart: summary.slice(0, 500) };
 
   try {
     const stripe = stripeClient(env);
@@ -58,15 +81,15 @@ async function createCheckoutSession(req, env) {
       saved_payment_method_options: { payment_method_save: "enabled" },
       integration_identifier: "custom_embedded_web_0001",
       return_url: `${domain}/merch?session_id={CHECKOUT_SESSION_ID}`,
-      line_items: [{ price: product.price, quantity: 1 }],
+      line_items: lineItems,
       // So the size shows up with the order in the Stripe Dashboard.
       metadata: details,
-      payment_intent_data: { description: `${product.name}, size ${body.size}`, metadata: details },
+      payment_intent_data: { description: summary.slice(0, 1000), metadata: details },
     });
     return Response.json({ client_secret: session.client_secret });
   } catch (error) {
     console.error("Could not create Checkout Session:", error.message);
-    return Response.json({ error: "Checkout is unavailable right now. [debug] " + error.message }, { status: 500 }); // TODO remove debug
+    return Response.json({ error: "Checkout is unavailable right now." }, { status: 500 });
   }
 }
 

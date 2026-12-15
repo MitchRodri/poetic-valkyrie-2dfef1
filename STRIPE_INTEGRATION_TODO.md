@@ -68,3 +68,11 @@ New files: `merch.html`, `merch.js`, `src/worker.js`, `wrangler.jsonc`, `.assets
 - Orders appear under Payments in the Stripe Dashboard, with the size in the description. Turn on email receipts and payment notifications.
 - For automatic fulfillment or order emails, add a `checkout.session.completed` webhook.
 - Resources: https://support.stripe.com and https://docs.stripe.com/mcp
+
+## Adding another item to the shop
+
+1. In Stripe, create the product and a price, and copy the `price_` ID (same mode as your keys).
+2. In [merch.html](merch.html), copy the `<article>` block. Change `data-item` (a short unique id), `data-name`, `data-price`, the text, photo and sizes.
+3. In [src/worker.js](src/worker.js), add the same id to `PRODUCTS` with its name, `price_` ID and sizes.
+
+The cart holds up to 10 of each item and size, and 15 different item and size combinations per order. Sizes and quantities show in the order's description in the Stripe Dashboard.
