@@ -1,6 +1,6 @@
 {
   // Must match the Worker name in your Cloudflare dashboard
-  "name": "poetic-valkyrie-2dfef1",
+  "name": "redeemed-website-official",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": ".", "binding": "ASSETS" }
