@@ -1,0 +1,9 @@
+{
+  // Must match the Worker name in your Cloudflare dashboard
+  "name": "redeemed-website-official",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  // Required for branch previews. Previews do not inherit production secrets.
+  "previews": {}
+}
