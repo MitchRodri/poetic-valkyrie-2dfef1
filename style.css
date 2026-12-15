@@ -1363,3 +1363,15 @@ button {
 
 
 
+
+
+/* Cart icon and item-count badge in the menu */
+.cart-link { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.cart-badge {
+    min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+    background: #d8b15d; color: #2a0f1d; font: bold 12px/18px Arial, sans-serif; text-align: center;
+}
+.cart-badge[hidden] { display: none; }
+.menu-toggle { position: relative; }
+.cart-badge-toggle { position: absolute; top: -4px; right: -8px; }
+.added-note a, #cart-empty a { color: #f5e7b2; }
