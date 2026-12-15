@@ -50,6 +50,7 @@ price shown ($28, must match the Stripe Price), sizes (S to 2XL), product name a
 2. Fill in the placeholders above.
 3. In the Cloudflare dashboard, open the Worker, then Settings > Variables and Secrets, and add `STRIPE_SECRET_KEY` as type Secret. Use the runtime setting, not the build variables. Cloudflare installs the `stripe` package from package.json.
    `name` in [wrangler.jsonc](wrangler.jsonc) must match your Worker's name exactly. The deploy command is `npx wrangler deploy`.
+   Previews do not inherit production secrets, so give Previews their own `STRIPE_SECRET_KEY` (your test key) before testing there.
 4. Deploy a preview and buy a shirt with card `4242 4242 4242 4242`, any future date, any CVC. Use `4000 0025 0000 3155` to test authentication, `4000 0000 0000 9995` to test a decline.
    If Stripe says the account lacks access to `ui_mode: "form"`, request access from Stripe.
 5. Switch to live keys and a live Price ID, then publish.
