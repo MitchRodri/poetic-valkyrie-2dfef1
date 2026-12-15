@@ -1,5 +1,5 @@
 // Publishable key (safe to be public). Never put the secret key in this file.
-const STRIPE_PUBLISHABLE_KEY = "pk_test_51TZPUU3J8pA7QM6LeqmLwcBpmVBRqtvirn0QlMA1hlpwicR6YIPxph8kTo5gT0BldIw6xZ8gKNfbghrHcmxYMVvf00kLz6y7Rb";
+const STRIPE_PUBLISHABLE_KEY = "pk_live_51TZPUU3J8pA7QM6LZn29H0ViDmwDol9QcxpjHSm3tnCSFmejMdute4cGrSpkwxccVEXqXXBTtY7bzgEycn4Wknlu00DbSdAYTf";
 
 const appearance = {
   theme: "night",
