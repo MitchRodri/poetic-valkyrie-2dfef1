@@ -80,7 +80,7 @@ async function createCheckoutSession(req, env) {
       customer_creation: "always",
       saved_payment_method_options: { payment_method_save: "enabled" },
       integration_identifier: "custom_embedded_web_0001",
-      return_url: `${domain}/merch?session_id={CHECKOUT_SESSION_ID}`,
+      return_url: `${domain}/cart?session_id={CHECKOUT_SESSION_ID}`,
       line_items: lineItems,
       // So the size shows up with the order in the Stripe Dashboard.
       metadata: details,

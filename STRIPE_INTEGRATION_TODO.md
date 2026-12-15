@@ -14,7 +14,7 @@ Do all of this in Stripe **test mode** first. Do not publish the Merch page to y
 | STRIPE_PUBLISHABLE_KEY (merch.js) | pk_test_... | Your publishable key |
 | STRIPE_SECRET_KEY (Cloudflare secret) | not set | Your secret key. Never put it in a file you commit |
 | mode | payment | Correct for one-time merch sales |
-| return_url | /merch?session_id={CHECKOUT_SESSION_ID} | Already points to the Merch page |
+| return_url | /cart?session_id={CHECKOUT_SESSION_ID} | Already points to the cart page |
 
 Also check the shop details, which came from a draft in index.html or were assumed:
 price shown ($28, must match the Stripe Price), sizes (S to 2XL), product name and description.
@@ -72,7 +72,7 @@ New files: `merch.html`, `merch.js`, `src/worker.js`, `wrangler.jsonc`, `.assets
 ## Adding another item to the shop
 
 1. In Stripe, create the product and a price, and copy the `price_` ID (same mode as your keys).
-2. In [merch.html](merch.html), copy the `<article>` block. Change `data-item` (a short unique id), `data-name`, `data-price`, the text, photo and sizes.
+2. In [catalog.js](catalog.js), copy the item block. Change its id, name, description, price, photo and sizes. The Merch page and cart pick it up automatically.
 3. In [src/worker.js](src/worker.js), add the same id to `PRODUCTS` with its name, `price_` ID and sizes.
 
-The cart holds up to 10 of each item and size, and 15 different item and size combinations per order. Sizes and quantities show in the order's description in the Stripe Dashboard.
+The cart (cart.html) holds up to 10 of each item and size, and 15 different item and size combinations per order. Sizes and quantities show in the order's description in the Stripe Dashboard. After paying, customers return to /cart.

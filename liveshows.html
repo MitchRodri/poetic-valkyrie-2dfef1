@@ -12,7 +12,7 @@
     <a href="#home" class="header-logo-link" aria-label="Redeemed home">
         <img src="images/redeemedlogo.PNG" alt="Redeemed logo" class="header-logo">
     </a>
-    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰<span class="cart-badge cart-badge-toggle" hidden>0</span></button>
 
     <nav class="desktop-nav" id="mobile-menu">
         <a href="index.html">Home</a>
@@ -20,6 +20,7 @@
         <a href="merch.html">Merch</a>
         <a href="index.html#about">About</a>
         <a href="index.html#contact">Contact</a>
+        <a href="cart.html" class="cart-link" aria-label="Cart" title="Cart"><span aria-hidden="true">🛒</span><span class="cart-badge" hidden>0</span></a>
         <a href="index.html#give" class="give-btn">❤ Give</a>
     </nav>
 </header>
@@ -54,6 +55,8 @@ function toggleMenu() {
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="catalog.js"></script>
+<script src="cart-store.js"></script>
 <script src="script.js"></script>
 </script>
 </body>

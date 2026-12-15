@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0b0b">
+    <title>Your cart | Redeemed</title>
+    <link rel="icon" href="images/redeemedfavicon.jpg">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://js.stripe.com/dahlia/stripe.js"></script>
+    <style>
+        [hidden] { display: none !important; }
+        #checkout { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+        #checkout .site-button, #checkout-btn { background: #d8b15d; color: #2a0f1d; font-weight: bold; }
+        .cart { max-width: 640px; margin: 32px auto; padding: 0 16px; }
+        #cart-items { list-style: none; padding: 0; margin: 0; }
+        #cart-items li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2); }
+        #cart-items .cart-name { flex: 1 1 200px; }
+        .cart button { padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+        .link-button { background: none; border: none; color: inherit; text-decoration: underline; }
+    </style>
+</head>
+<body class="about-page-body">
+
+<header>
+    <a href="index.html" class="header-logo-link" aria-label="Redeemed home">
+        <img src="images/redeemedlogo.PNG" alt="Redeemed logo" class="header-logo">
+    </a>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰<span class="cart-badge cart-badge-toggle" hidden>0</span></button>
+    <nav class="desktop-nav" id="mobile-menu">
+        <a href="index.html">Home</a>
+        <a href="index.html#music">Music</a>
+        <a href="merch.html">Merch</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="cart.html" class="cart-link" aria-label="Cart" title="Cart"><span aria-hidden="true">🛒</span><span class="cart-badge" hidden>0</span></a>
+        <a href="index.html#give" class="give-btn">❤ Give</a>
+    </nav>
+</header>
+
+<main class="merch-page">
+    <section class="merch-hero">
+        <h2>Your cart</h2>
+        <p><a class="site-button" href="merch.html">← Keep shopping</a></p>
+    </section>
+
+    <section id="cart" class="cart">
+        <p id="cart-empty" hidden>Your cart is empty. <a href="merch.html">Browse the merch</a>.</p>
+        <div id="cart-content" hidden>
+            <ul id="cart-items"></ul>
+            <p class="cart-total">Total: <strong id="cart-total">$0</strong> <small>(shipping and any tax are shown at checkout)</small></p>
+            <p>
+                <button type="button" id="checkout-btn">Checkout</button>
+                <button type="button" id="clear-btn" class="link-button">Empty cart</button>
+            </p>
+        </div>
+    </section>
+
+    <section id="checkout" hidden>
+        <p><a class="site-button" href="cart.html">← Back to cart</a></p>
+        <p id="shop-message" role="status" hidden></p>
+        <div id="checkout-form"></div>
+    </section>
+</main>
+
+<footer>
+    <div class="page-nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#music">Music</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+    </div>
+    <p>© 2026 Redeemed</p>
+</footer>
+<script>
+function toggleMenu() {
+    document.getElementById("mobile-menu").classList.toggle("active");
+}
+</script>
+<script src="catalog.js"></script>
+<script src="cart-store.js"></script>
+<script src="cart.js"></script>
+</body>
+</html>
