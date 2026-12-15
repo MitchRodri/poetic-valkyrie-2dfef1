@@ -12,7 +12,7 @@ function stripeClient(env) {
 const PRODUCTS = {
   "galatians-tee": {
     name: "Redeemed Galatians 3:13 Tee",
-    price: "price_...", // Replace with the Price ID from your Stripe Dashboard
+    price: "price_1TyipU3J8pA7QM6L23cT75GO",
     sizes: ["S", "M", "L", "XL", "2XL"],
   },
 };
