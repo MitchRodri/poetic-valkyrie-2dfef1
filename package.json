@@ -1,0 +1,8 @@
+{
+  "name": "redeemed-website",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "stripe": "^22.0.0"
+  }
+}
