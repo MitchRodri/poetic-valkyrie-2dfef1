@@ -5,7 +5,7 @@ const CATALOG = {
   "galatians-tee": {
     name: "Redeemed Galatians 3:13 Tee",
     description: "Black tee with the Redeemed crown of thorns design.",
-    price: 28,
+    price: 30,
     image: "images/shop-tee-front.jpg",
     imageAlt: "Black Redeemed tee with crown of thorns graphic",
     sizes: ["S", "M", "L", "XL", "2XL"],
