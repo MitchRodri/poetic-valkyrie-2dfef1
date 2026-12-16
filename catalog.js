@@ -11,7 +11,7 @@ const CATALOG = {
     image: "images/shop-tee-front.jpg",
     imageAlt: "Black Redeemed tee with crown of thorns graphic",
     sizes: ["S", "M", "L", "XL", "2XL"],
-    stock: { S: 10, M: 15, L: 15, XL: 10, "2XL": 5 },
+    stock: { S: 10, M: 10, L: 0, XL: 10, "2XL": 10 },
   },
 };
 
