@@ -17,7 +17,7 @@ Do all of this in Stripe **test mode** first. Do not publish the Merch page to y
 | return_url | /cart?session_id={CHECKOUT_SESSION_ID} | Already points to the cart page |
 
 Also check the shop details, which came from a draft in index.html or were assumed:
-price shown ($28, must match the Stripe Price), sizes (S to 2XL), product name and description.
+price shown ($30, must match the Stripe Price), sizes (S to 2XL), product name and description.
 
 ## Decide before going live
 
@@ -46,7 +46,7 @@ price shown ($28, must match the Stripe Price), sizes (S to 2XL), product name a
 
 ## Setup
 
-1. Create a product and a $28 price in the Stripe Dashboard (test mode).
+1. Create a product and a $30 price in the Stripe Dashboard (test mode).
 2. Fill in the placeholders above.
 3. In the Cloudflare dashboard, open the Worker, then Settings > Variables and Secrets, and add `STRIPE_SECRET_KEY` as type Secret. Use the runtime setting, not the build variables. Cloudflare installs the `stripe` package from package.json.
    `name` in [wrangler.jsonc](wrangler.jsonc) must match your Worker's name exactly. The deploy command is `npx wrangler deploy`.
