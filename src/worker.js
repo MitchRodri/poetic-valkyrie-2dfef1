@@ -89,7 +89,7 @@ async function createCheckoutSession(req, env) {
     return Response.json({ client_secret: session.client_secret });
   } catch (error) {
     console.error("Could not create Checkout Session:", error.message);
-    return Response.json({ error: "Checkout is unavailable right now." }, { status: 500 });
+    return Response.json({ error: "Checkout is unavailable right now. [debug] " + error.message }, { status: 500 });
   }
 }
 
