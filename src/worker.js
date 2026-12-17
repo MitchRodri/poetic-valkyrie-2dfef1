@@ -17,6 +17,9 @@ const PRODUCTS = {
   },
 };
 
+// Shipping rate made in the Stripe Dashboard (Product catalog > Shipping rates). Must be a LIVE mode rate.
+const SHIPPING_RATE = "shr_1UnVhP3J8pA7QM6LXOIFgufC";
+
 const MAX_QTY = 10; // per item and size
 const MAX_LINES = 15; // different item and size combinations per order
 
@@ -72,6 +75,7 @@ async function createCheckoutSession(req, env) {
           "AU CK FJ GU KI NC NR NU NZ PF PG PN SB TK TO TV VU WF WS"
         ).split(" "),
       },
+      shipping_options: [{ shipping_rate: SHIPPING_RATE }],
       name_collection: {
         individual: { enabled: true },
         business: { enabled: true, optional: true },
